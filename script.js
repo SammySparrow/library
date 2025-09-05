@@ -1,20 +1,19 @@
 const myLibrary = [];
 
-function Book(title, author) {
+function Book(title, author, pages, read) {
   this.id;
   this.title = title;
   this.author = author;
+  this.pages = pages;
+  this.read = read;
 }
 
-function addBookToLibrary(title, author) {
-  let newBook = new Book(title, author);
+function addBookToLibrary(title, author, pages, read) {
+  let newBook = new Book(title, author, pages, read);
   newBook.id = crypto.randomUUID();
 
   myLibrary.push(newBook);
 }
-
-addBookToLibrary("test", "test");
-console.log(myLibrary);
 
 function listBooks() {
   const wrapper = document.querySelector(".wrapper");
@@ -29,4 +28,13 @@ function listBooks() {
     wrapper.appendChild(card);
   });
 }
+
+const dialog = document.querySelector("dialog");
+function openForm() {
+  dialog.showModal();
+}
+function closeForm() {
+  dialog.close();
+}
+
 listBooks();
