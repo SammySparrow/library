@@ -10,6 +10,12 @@ main {
   gap: 8px;
 }
 
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .wrapper div {
   border: 6px solid #345157;
   background-color: #062a2a;
@@ -23,7 +29,8 @@ main {
 
 #open,
 #submit,
-#reset {
+#reset,
+.toggle {
   width: 96px;
   height: 40px;
   border: none;
@@ -36,7 +43,8 @@ main {
 
 #open:hover,
 #submit:hover,
-#reset:hover {
+#reset:hover,
+.toggle:hover {
   background: #e689e3;
   transform: scale(1.05);
 }
