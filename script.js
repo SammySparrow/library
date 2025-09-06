@@ -17,27 +17,18 @@ function addBookToLibrary(title, author, pages, read) {
 
 function listBooks() {
   const wrapper = document.querySelector(".wrapper");
+  const card = document.createElement("div");
 
-  myLibrary.forEach((e) => {
-    const card = document.createElement("div");
-    let currentBook = Object.values(e);
+  let currentBook = Object.values(myLibrary.at(-1));
 
-    currentBook.forEach((i) => {
-      let content = document.createElement("span");
-      content.textContent = i;
+  currentBook.forEach((i) => {
+    let content = document.createElement("span");
+    content.textContent = i;
 
-      card.appendChild(content);
-    });
-    wrapper.appendChild(card);
+    card.appendChild(content);
   });
+  wrapper.appendChild(card);
 }
-
-// don't loop through array, refactor listBooks to only target current book
-// need to either remove loop, or:
-// don't append array items that already exist
-// how to ignore already present items?
-// brain dont work so good
-// would work better if targeting specific object/array index instead of using forEach
 
 const dialog = document.querySelector("dialog");
 
