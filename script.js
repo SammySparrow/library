@@ -18,8 +18,15 @@ function addBookToLibrary(title, author, pages, read) {
 function listBooks() {
   const wrapper = document.querySelector(".wrapper");
   const card = document.createElement("div");
+  const close = document.createElement("button");
+
+  close.setAttribute("class", "close entry");
+  close.setAttribute("onclick", "removeEntry(event)");
+  close.textContent = "x";
+  card.appendChild(close);
 
   let currentBook = Object.values(myLibrary.at(-1));
+  card.setAttribute("data-id", myLibrary.at(-1).id);
 
   currentBook.forEach((i) => {
     let content = document.createElement("span");
@@ -54,3 +61,20 @@ bookForm.addEventListener("submit", function (e) {
   );
   listBooks();
 });
+
+function removeEntry(e) {
+  const id = e.target.parentNode.getAttribute("data-id");
+  const wrapper = document.querySelector(".wrapper");
+
+  for (let child of wrapper.children) {
+    if (child.dataset.id === id) {
+      wrapper.removeChild(child);
+    }
+  }
+
+  myLibrary.forEach((i) => {
+    if (i.id === id) {
+      myLibrary.splice(myLibrary.indexOf(i), 1);
+    }
+  });
+}
