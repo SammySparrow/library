@@ -1,16 +1,27 @@
-const myLibrary = [];
+class Book {
+  constructor(title, author, pages, read) {
+    this.id = crypto.randomUUID();
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+  }
 
-function Book(title, author, pages, read) {
-  this.id;
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
+  toggleReadStatus() {
+    this.read = this.read === "Already Read" ? "Not Read" : "Already Read";
+  }
 }
+
+class Library {
+  books = [];
+}
+
+class UI {}
+
+const myLibrary = [];
 
 function addBookToLibrary(title, author, pages, read) {
   let newBook = new Book(title, author, pages, read);
-  newBook.id = crypto.randomUUID();
 
   myLibrary.push(newBook);
 }
@@ -41,7 +52,6 @@ function listBooks() {
   toggle.textContent = "Change status";
   card.appendChild(toggle);
   wrapper.appendChild(card);
-  console.log(document.querySelector(".wrapper div span:nth-child(5)"));
 }
 
 const dialog = document.querySelector("dialog");
@@ -61,11 +71,9 @@ bookForm.addEventListener("submit", function (e) {
   const newBook = new FormData(bookForm);
   let readBook;
 
-  if (newBook.get("read") == "on") {
-    readBook = "Already read";
-  } else {
-    readBook = "Not read";
-  }
+  newBook.get("read") == "on"
+    ? (readBook = "Already read")
+    : (readBook = "Not read");
 
   closeForm();
   addBookToLibrary(
@@ -95,7 +103,7 @@ function removeEntry(e) {
 }
 
 function readStatus(e) {
-  const card = e.target.parentNode.querySelector("span:nth-child(5)");
+  const card = e.target.parentNode.querySelector("span:nth-child(6)");
   const id = e.target.parentNode.getAttribute("data-id");
 
   if (card.textContent == "Already read") {
@@ -103,7 +111,7 @@ function readStatus(e) {
 
     myLibrary.forEach((i) => {
       if (i.id === id) {
-        i.read = "Not read";
+        i.toggleReadStatus();
       }
     });
   } else {
@@ -111,11 +119,8 @@ function readStatus(e) {
 
     myLibrary.forEach((i) => {
       if (i.id === id) {
-        i.read = "Already read";
+        i.toggleReadStatus();
       }
     });
   }
 }
-
-//on click, function readStatus:
-//
